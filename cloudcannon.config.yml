@@ -1,0 +1,82 @@
+# CloudCannon Configuration for Astro + AstroWind
+
+# Source and output
+source: ''
+paths:
+  uploads: public/assets/images/uploads
+  dam_uploads: public/assets/images/uploads
+
+# Build configuration
+build:
+  install_command: npm install
+  command: npm run build
+  output: dist
+
+# Collections
+collections_config:
+  pages:
+    path: src/pages
+    output: true
+    name: Pages
+    icon: wysiwyg
+    _enabled_editors:
+      - visual
+      - data
+    add_options: []
+    disable_add: true
+    disable_add_folder: true
+
+  data:
+    path: src/data
+    name: Site Data
+    icon: settings
+    _enabled_editors:
+      - data
+
+# Input configuration
+_inputs:
+  title:
+    type: text
+    comment: Page title displayed in the browser tab and as the main heading
+  description:
+    type: textarea
+    comment: Meta description for SEO
+  hero_heading:
+    type: text
+  hero_subtitle:
+    type: textarea
+  hero_cta_text:
+    type: text
+  hero_cta_link:
+    type: url
+  phone:
+    type: text
+  email:
+    type: email
+  address:
+    type: textarea
+  hours:
+    type: textarea
+  featured_image:
+    type: image
+    comment: Main image for this page or post
+
+# WYSIWYG toolbar configuration
+_editables:
+  text:
+    bold: true
+    italic: true
+    underline: true
+    link: true
+  block:
+    bold: true
+    italic: true
+    underline: true
+    link: true
+    bulletedlist: true
+    numberedlist: true
+    image: true
+    format: p h2 h3
+
+# Timezone
+timezone: America/New_York

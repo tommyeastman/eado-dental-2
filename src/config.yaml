@@ -1,0 +1,66 @@
+site:
+  name: EaDo Family Dental
+  site: 'https://example.com'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: k7wOhmC5W27-OJ73xAhymbruse6b5uqVgAMZQ28rML4
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 'Dentist in Houston, TX | EaDo Family Dental'
+    template: '%s | EaDo Family Dental'
+  description: 'The Houston, TX dentists at Eado Family Dental are proud to provide general & cosmetic dental services to patients in the East of Downtown Houston area.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: EaDo Family Dental
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 6
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'blog'
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only'

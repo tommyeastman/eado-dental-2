@@ -1,0 +1,10 @@
+				@font-face {
+					font-family: 'distant-stroke-m';
+					src: url('/wp-content/uploads/useanyfont/6391distant-stroke-m.woff2') format('woff2'),
+						url('/wp-content/uploads/useanyfont/6391distant-stroke-m.woff') format('woff');
+					font-weight: 500; font-style: normal; font-display: auto;
+				}
+
+				.distant-stroke-m{font-family: 'distant-stroke-m' !important;}
+
+		

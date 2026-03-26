@@ -1,0 +1,154 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/widgets/Header.astro';
+import Footer from '~/components/widgets/Footer.astro';
+import TopBar from '~/components/custom/TopBar.astro';
+import HeroSection from '~/components/custom/HeroSection.astro';
+import IntroColumns from '~/components/custom/IntroColumns.astro';
+import DoctorsSection from '~/components/custom/DoctorsSection.astro';
+import QuoteSlider from '~/components/custom/QuoteSlider.astro';
+import NewExperience from '~/components/custom/NewExperience.astro';
+import ServicesApproach from '~/components/custom/ServicesApproach.astro';
+import TestimonialSlider from '~/components/custom/TestimonialSlider.astro';
+import DentistNote from '~/components/custom/DentistNote.astro';
+import BleachingPromo from '~/components/custom/BleachingPromo.astro';
+
+import { headerData, footerData } from '~/navigation';
+
+const metadata = {
+  title: 'Dentist in Houston, TX | EaDo Family Dental',
+  description: 'The Houston, TX dentists at Eado Family Dental are proud to provide general & cosmetic dental services to patients in the East of Downtown Houston area.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Bleaching Promo Popup -->
+  <BleachingPromo />
+
+  <!-- Top Bar + Header overlay on hero -->
+  <div class="absolute top-0 left-0 right-0 z-50">
+    <TopBar />
+    <Header
+      {...headerData}
+      showToggleTheme={false}
+      showRssFeed={false}
+    />
+  </div>
+
+  <main>
+    <!-- Hero with logo and CTA -->
+    <HeroSection />
+
+    <!-- Our Family / Culture / Experience columns -->
+    <IntroColumns />
+
+    <!-- Meet the Doctors -->
+    <DoctorsSection />
+
+    <!-- Quote slider -->
+    <QuoteSlider />
+
+    <!-- New Dental Experience with alternating content/image sections -->
+    <NewExperience />
+
+    <!-- Services & Approach dark overlay section -->
+    <ServicesApproach />
+
+    <!-- Testimonials carousel -->
+    <TestimonialSlider />
+
+    <!-- Book an Appointment CTA -->
+    <section class="not-prose py-8 md:py-12 bg-[#f9f9f9] text-center">
+      <a
+        href="tel:7134742334"
+        class="inline-block uppercase text-sm tracking-wider border border-[#5c5c5c] text-[#5c5c5c] px-8 py-3 hover:bg-[#5c5c5c] hover:text-white transition-all duration-300"
+      >
+        Book an Appointment
+      </a>
+    </section>
+
+    <!-- A Note from Our Dentists -->
+    <DentistNote />
+  </main>
+
+  <!-- Custom Footer -->
+  <footer class="not-prose bg-[#f0f0f0] border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <!-- Top row: Logo, Links, Contact -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <!-- Logo -->
+        <div class="flex justify-center md:justify-start">
+          <img
+            src="/assets/images/footer-logo.png"
+            alt="EaDo Family Dental"
+            class="w-40 h-40 object-contain"
+            width="232"
+            height="232"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h3 class="font-medium text-[#3a3a3a] mb-4">Links</h3>
+          <ul class="text-sm space-y-2 text-[#808080]">
+            <li><a href="/" class="hover:text-[#3a3a3a] transition-colors">Home</a></li>
+            <li><a href="/about-us/" class="hover:text-[#3a3a3a] transition-colors">About Us</a></li>
+            <li><a href="/patient-resources/" class="hover:text-[#3a3a3a] transition-colors">Patient Resources</a></li>
+            <li><a href="/testimonials/" class="hover:text-[#3a3a3a] transition-colors">Testimonials</a></li>
+            <li><a href="/blog/" class="hover:text-[#3a3a3a] transition-colors">Blog</a></li>
+            <li><a href="/contact/" class="hover:text-[#3a3a3a] transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="font-medium text-[#3a3a3a] mb-4">Contact</h3>
+          <div class="text-sm text-[#808080] space-y-4">
+            <div>
+              <p class="font-bold text-[#3a3a3a]">Eado</p>
+              <p><a href="tel:+17134742334" class="hover:text-[#3a3a3a] transition-colors">(713) 474-2334</a></p>
+              <p>
+                <a href="https://maps.app.goo.gl/StaW49umBTLwcnkq9" target="_blank" class="hover:text-[#3a3a3a] transition-colors">
+                  2240 Navigation Blvd. Suite 300<br />Houston, TX 77003
+                </a>
+              </p>
+            </div>
+            <div>
+              <p class="font-bold text-[#3a3a3a]">Eado - Northside</p>
+              <p><a href="tel:+13463482442" class="hover:text-[#3a3a3a] transition-colors">(346) 348-2442</a></p>
+              <p>
+                <a href="https://maps.app.goo.gl/SUYHM6GjwGAqsNBY8" target="_blank" class="hover:text-[#3a3a3a] transition-colors">
+                  1102 Pinemont Dr, Suite I<br />Houston, TX 77018
+                </a>
+              </p>
+            </div>
+            <div class="text-xs">
+              <p>MON: 10:00am - 7:00pm</p>
+              <p>TUE: 10:00am - 7:00pm</p>
+              <p>WED: 9:00am - 6:00pm</p>
+              <p>THU: 9:00am - 6:00pm</p>
+              <p>FRI: 9:00am - 5:00pm</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="bg-[#222222] py-8 md:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+        <p class="text-sm text-[#808080] mb-4 uppercase">&copy; Copyright EaDo Family Dental 2026</p>
+        <p class="text-sm text-[#808080] mb-4 uppercase">
+          Website by <a href="http://wonderistagency.com" target="_blank" class="hover:text-white transition-colors">Wonderist Agency</a>
+        </p>
+        <p class="text-sm text-[#808080] mb-4 uppercase">
+          <a href="/privacy-policy/" class="hover:text-white transition-colors">Privacy Policy</a>
+        </p>
+        <p class="text-sm text-[#808080] uppercase">
+          <a href="/terms-conditions/" class="hover:text-white transition-colors">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>

@@ -1,0 +1,99 @@
+---
+const quotes = [
+  {
+    text: "Every tooth in a man\u2019s head is more valuable than a diamond.",
+    author: "Miquel de Cervantes",
+  },
+  {
+    text: "The man with a toothache thinks everyone happy whose teeth are sound.",
+    author: "George Bernard Shaw",
+  },
+];
+---
+
+<section class="relative not-prose overflow-hidden">
+  <div class="absolute inset-0">
+    <img
+      src="/assets/images/quote-bg.jpg"
+      alt=""
+      class="w-full h-full object-cover"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-[#303030] opacity-[0.71]"></div>
+  </div>
+  <div class="relative py-16 md:py-24 px-4">
+    <div class="max-w-4xl mx-auto text-center text-white" id="quote-slider">
+      {quotes.map((quote, index) => (
+        <div
+          class:list={[
+            'quote-slide transition-opacity duration-1000',
+            index === 0 ? 'block' : 'hidden',
+          ]}
+          data-slide-index={index}
+        >
+          <p class="text-lg md:text-2xl italic font-light leading-relaxed mb-6">
+            &ldquo;{quote.text}&rdquo;
+          </p>
+          <h4 class="text-sm md:text-base uppercase tracking-[0.2em] font-normal">
+            {quote.author}
+          </h4>
+        </div>
+      ))}
+    </div>
+    <!-- Navigation arrows -->
+    <button
+      class="absolute left-4 top-1/2 -translate-y-1/2 bg-[#555555] text-white p-2 hover:bg-[#444444] transition-colors"
+      id="quote-prev"
+      aria-label="Previous quote"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button
+      class="absolute right-4 top-1/2 -translate-y-1/2 bg-[#555555] text-white p-2 hover:bg-[#444444] transition-colors"
+      id="quote-next"
+      aria-label="Next quote"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const slides = document.querySelectorAll('.quote-slide');
+    if (!slides.length) return;
+    let currentSlide = 0;
+
+    function showSlide(index: number) {
+      slides.forEach((slide) => {
+        (slide as HTMLElement).classList.add('hidden');
+        (slide as HTMLElement).classList.remove('block');
+      });
+      (slides[index] as HTMLElement).classList.remove('hidden');
+      (slides[index] as HTMLElement).classList.add('block');
+    }
+
+    const prevBtn = document.getElementById('quote-prev');
+    const nextBtn = document.getElementById('quote-next');
+
+    prevBtn?.addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    // Auto-rotate every 7 seconds
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 7000);
+  });
+</script>

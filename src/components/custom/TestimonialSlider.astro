@@ -1,0 +1,97 @@
+---
+const testimonials = [
+  { text: "Had a great experience!! My hygienist was very gentle and gave me some great suggestions. The doctor was very sweet and made me feel comfortable.", author: "Austin B." },
+  { text: "EaDo family dental is a friendly and professional dental office that does great work.", author: "David A." },
+  { text: "5 stars did not disappoint. The staff was nice as soon as I walked in the door. Came an hour early for my visit and only had to wait a bit. Cleaning was amazing. I have TMJ bad so they made sure I was comfortable the whole time. Making sure I didn\u2019t need to take a break. Felt comfortable the whole time. Will be returning for my filling!!", author: "Yanetria L." },
+  { text: "Wonderful experience every time I visit EADO Family Dental! The staff is extremely kind, welcoming and very aware during cleanings and procedures. Constantly checking in on me to make sure I\u2019m doing well. Makes visiting the dentist a very pleasant experience. Would highly recommend!", author: "Hamdi S." },
+  { text: "Laura was fantastic. I have very sensitive teeth and she made sure I was comfortable throughout the cleaning process. She gently and thoroughly cleaned my teeth and checked constantly with me to make sure I was feeling ok. I have already scheduled my next appointment with her. Thank you EaDo Family!", author: "Daji S." },
+  { text: "I love coming to this dental clinic, they always know how to treat me amazingly and professionally.", author: "Jack W." },
+  { text: "Dr. Ma is by far the best dentist I have ever gone to. He\u2019s very patient, listens to what you have to say, explains procedures in non-medical terms so you can understand, and is very nice. I had two root canals and he did a great job. Wasn\u2019t painful at all.", author: "Sasha M." },
+  { text: "Dr. Ma is an excellent dentist, and he makes my kids feel comfortable.", author: "Austin R." },
+  { text: "Pleasant visit and exam! I look forward to seeing you in six months!", author: "Julian R." },
+  { text: "My mom, husband and son have all had work done by Dr. Ma and we have been very pleased with the work thus far. It is greatly appreciated!", author: "Elizabeth M." },
+  { text: "Wow! We had a wonderful experience with Dr. Ma today. We were greeted by the super-friendly staff, and Dr. Ma and his assistant were both extremely sweet and made my kids feel at ease. My daughter (3yo) already asked when we get to go back!", author: "Lisa S." },
+  { text: "Dr. Ma did was amazing. He was able to fix a bad spot on my front tooth that has been bothering me since I got my braces off 12 years ago. I couldn\u2019t be happier with the results, it looks amazing! I am definitely going back for my future cleanings!", author: "Travis W." },
+];
+---
+
+<section class="not-prose py-12 md:py-16 relative overflow-hidden" style="background-image: url('/assets/images/testimonial-bg.jpg'); background-size: cover; background-position: center;">
+  <div class="absolute inset-0 bg-white opacity-70"></div>
+  <div class="relative">
+  <div class="max-w-4xl mx-auto px-4 md:px-6 text-center">
+    <div id="testimonial-slider">
+      {testimonials.map((testimonial, index) => (
+        <div
+          class:list={[
+            'testimonial-slide transition-opacity duration-700',
+            index === 0 ? 'block' : 'hidden',
+          ]}
+          data-testimonial-index={index}
+        >
+          <!-- Stars -->
+          <div class="flex justify-center mb-4">
+            <img src="/assets/images/stars.png" alt="5 stars" class="h-6" width="141" height="24" />
+          </div>
+          <p class="text-sm md:text-base text-[#808080] leading-relaxed mb-6 max-w-3xl mx-auto">
+            &ldquo;{testimonial.text}&rdquo;
+          </p>
+          <p class="text-sm font-bold uppercase tracking-wider text-[#3a3a3a]">
+            {testimonial.author}
+          </p>
+        </div>
+      ))}
+    </div>
+    <!-- Navigation -->
+    <button
+      class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-[#f3f3f3] text-[#555555] p-2 hover:bg-[#e5e5e5] transition-colors rounded"
+      id="testimonial-prev"
+      aria-label="Previous testimonial"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button
+      class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 bg-[#f3f3f3] text-[#555555] p-2 hover:bg-[#e5e5e5] transition-colors rounded"
+      id="testimonial-next"
+      aria-label="Next testimonial"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    if (!slides.length) return;
+    let currentSlide = 0;
+
+    function showSlide(index: number) {
+      slides.forEach((slide) => {
+        (slide as HTMLElement).classList.add('hidden');
+        (slide as HTMLElement).classList.remove('block');
+      });
+      (slides[index] as HTMLElement).classList.remove('hidden');
+      (slides[index] as HTMLElement).classList.add('block');
+    }
+
+    document.getElementById('testimonial-prev')?.addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    document.getElementById('testimonial-next')?.addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }, 5000);
+  });
+</script>
